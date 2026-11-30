@@ -1,7 +1,8 @@
 """Multi-timeframe MACD/RSI resonance tracker using latest completed EOD bars."""
-import hashlib,json,pathlib,statistics
+import hashlib,json,pathlib,statistics,sys
+from collections import Counter
 from datetime import date,datetime,timedelta,timezone
-from .eodhd import get,latest_reference_day
+from .eodhd import get,latest_reference_day,prices
 from .research_pipeline import iso
 from .technical import ema,macd,rsi
 from .confluence_rules import RULESET,breakout_layer as cycle_breakout_layer,combine,ema_layer as cycle_ema_layer,macd_layer as cycle_macd_layer,rsi_layer as cycle_rsi_layer
@@ -19,6 +20,63 @@ def bulk_day(day,cache_dir="work/eodhd-bulk",strict=False):
  if strict and (not valid or len(valid)!=len(rows)):raise RuntimeError(f"Bulk EOD data for {day} is not ready or has a mismatched date")
  if valid and (not path.exists() or not json.loads(path.read_text())):path.write_text(json.dumps(valid))
  return valid
+# A missed daily run used to leave a hole that no later run could fill (SV-86).
+# Every run now looks back this many sessions and refuses to continue when a
+# session is still missing for most cached symbols.
+BACKFILL_SESSIONS=10
+COVERAGE_FLOOR=.9
+def recent_sessions(target,count=BACKFILL_SESSIONS):
+ """The provider's own completed sessions up to target (holidays never count)."""
+ start=(date.fromisoformat(target)-timedelta(days=count*3)).isoformat()
+ return sorted({row["date"] for row in prices("SPY",start,target) if row.get("date") and row.get("close") is not None and row["date"]<=target})[-count:]
+def cached_dates(paths,since):
+ result={}
+ for path in paths:
+  dates={row.get("date") for row in json.loads(path.read_text()) if row.get("date")}
+  if dates:result[path.stem]=(min(dates),max(dates),{day for day in dates if day>=since})
+ return result
+def missing_sessions(dates,sessions,target):
+ """Sessions before target that most cached symbols do not hold.
+
+ Sessions after the cache's usual last bar are missing for everyone. Earlier
+ ones are judged only on symbols still trading at that last bar, so delisted
+ names and new listings cannot look like holes.
+ """
+ past=[day for day in sessions if day<target]
+ if not dates or not past:return []
+ usual_last=Counter(last for _,last,_ in dates.values()).most_common(1)[0][0]
+ if usual_last<past[0]:raise RuntimeError(f"Cache ends {usual_last}: more than {BACKFILL_SESSIONS} sessions are missing; backfill by hand before updating")
+ missing=[]
+ for day in past:
+  if day>usual_last:missing.append(day);continue
+  eligible=[held for first,last,held in dates.values() if first<day and last>=usual_last]
+  if eligible and sum(day in held for held in eligible)/len(eligible)<COVERAGE_FLOOR:missing.append(day)
+ return missing
+def collect_days(target,sessions,missing,fetch=None):
+ """Bulk rows for target, every missing session (must exist) and the two sessions before it (best effort)."""
+ fetch=fetch or bulk_day
+ today=fetch(target,strict=True);days=[(date.fromisoformat(target),today)]
+ for day in missing:
+  rows=fetch(day)
+  if len(rows)<len(today)*.5:raise RuntimeError(f"Session {day} is missing from the cache and its bulk close is not available ({len(rows)} rows)")
+  days.append((date.fromisoformat(day),rows))
+ for day in [x for x in sessions if x<target][-2:]:
+  if day in missing:continue
+  try:
+   rows=fetch(day)
+   if rows:days.append((date.fromisoformat(day),rows))
+  except Exception:pass
+ days.sort(key=lambda item:item[0])
+ return days
+def store_bars(cache,new,latest):
+ """Merge new bars into one symbol's file and return its rows up to latest.
+
+ Runs before any price or volume filter: a stock under $5 or $10M on a
+ backfilled day is still a stock, and skipping its bar made losers look better.
+ """
+ raw=json.loads(cache.read_text());known={x["date"] for x in raw};added=[x for x in new if x["date"] not in known];raw.extend(added);raw.sort(key=lambda x:x["date"]);raw=[x for x in raw if x["date"]<=latest][-2200:]
+ if added:cache.write_text(json.dumps(raw))
+ return raw
 def aggregate(rows,mode,completed_only=False):
  groups={}
  for row in rows:
@@ -221,28 +279,21 @@ def run(out="public/resonance-tracker.json",as_of=None):
  common_path=pathlib.Path("work/eodhd-active-common.json")
  common_symbols={x["Code"] for x in json.loads(common_path.read_text())} if common_path.exists() else cached_symbols
  symbols=cached_symbols&common_symbols
- authoritative=as_of or latest_reference_day();target=date.fromisoformat(authoritative);days=[(target,bulk_day(authoritative,strict=True))]
- for offset in range(10):
-  day=target-timedelta(days=offset)
-  if day==target:continue
-  if day.weekday()<5:
-   try:
-    rows=bulk_day(day.isoformat())
-    if rows:days.append((day,rows))
-   except Exception:pass
-  if len(days)>=3:break
- days.sort();latest=days[-1][0].isoformat();updates={}
+ authoritative=as_of or latest_reference_day();sessions=recent_sessions(authoritative)
+ if not sessions or sessions[-1]!=authoritative:raise RuntimeError(f"Reference sessions do not end at {authoritative}")
+ missing=missing_sessions(cached_dates((pathlib.Path("work/eodhd-cache")/f"{symbol}.json" for symbol in sorted(symbols)),sessions[0]),sessions,authoritative)
+ if missing:print(f"Backfilling missing sessions: {', '.join(missing)}",file=sys.stderr)
+ days=collect_days(authoritative,sessions,missing);latest=days[-1][0].isoformat();updates={}
  if latest!=authoritative:raise RuntimeError(f"Refusing stale tracker output: expected {authoritative}, got {latest}")
  for _,rows in days:
   for x in rows:
    if x.get("code") in symbols and x.get("adjusted_close") and x.get("close") and x.get("volume") is not None:updates.setdefault(x["code"],[]).append(x)
  candidates=[]
  for symbol,new in updates.items():
-  if new[-1]["adjusted_close"]<5 or new[-1]["adjusted_close"]*new[-1]["volume"]<10_000_000:continue
   cache=pathlib.Path("work/eodhd-cache")/f"{symbol}.json"
   if not cache.exists():continue
-  raw=json.loads(cache.read_text());known={x["date"] for x in raw};added=[x for x in new if x["date"] not in known];raw.extend(added);raw.sort(key=lambda x:x["date"]);raw=[x for x in raw if x["date"]<=latest][-2200:]
-  if added:cache.write_text(json.dumps(raw))
+  raw=store_bars(cache,new,latest)
+  if new[-1]["adjusted_close"]<5 or new[-1]["adjusted_close"]*new[-1]["volume"]<10_000_000:continue
   # A symbol may appear in the bulk file while its cached daily series still
   # lacks a usable same-day row. Never publish a stale detail under a new date.
   if not raw or raw[-1].get("date")!=latest:continue
