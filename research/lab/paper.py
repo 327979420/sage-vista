@@ -139,10 +139,14 @@ def run_spy(prices, dates, equity0, cost):
     return [cash + n * prices["SPY"]["close"][bar(prices, "SPY", d)] for d in dates]
 
 
-def compute(config, prices, candidates):
-    """Daily series from the start to the last session every core symbol has. None before the first session."""
+def compute(config, prices, candidates, as_of_limit=None):
+    """Daily series from the start to the last session every core symbol has, never past `as_of_limit`. None before the first session."""
     symbols = config["core"]["sleeves"] + [config["core"]["safe"], "SPY"]
     last = min(prices[s]["date"][-1] for s in symbols if s in prices)
+    if as_of_limit is not None and as_of_limit < last:
+        last = as_of_limit
+        # account.align would book an exit after the limit on the last date, so drop those exits.
+        candidates = [{**c, "fills": [f for f in c["fills"] if f[0] <= last]} for c in candidates]
     dates = [d for d in prices["SPY"]["date"] if config["start"] <= d <= last]
     if not dates:
         return None
@@ -221,17 +225,18 @@ def publish(config, snapshot, now, attempts=3):
     raise RuntimeError("could not publish the paper account after retries")
 
 
-def main(argv=None):
+def main(argv=None, now=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args(argv)
     config = json.loads(CONFIG.read_text())
-    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    now = now or dt.datetime.now(dt.timezone.utc)
+    today = now.date().isoformat()
     if today < config["start"]:
         print(f"Paper account starts on {config['start']}; nothing to record yet.")
         return
     candidates = [c for px, rows in forward_rows() for c in satellite_candidates(px, rows, config["start"])]
-    snapshot = compute(config, fetch_prices(config), candidates)
+    snapshot = compute(config, fetch_prices(config), candidates, calendars.settled_session("XNYS", now))
     if snapshot is None:
         print("No session since the start yet.")
         return
