@@ -13,7 +13,7 @@
 ## 版本与代码身份
 
 - 网站实际版本：unified-v2-macd-trigger-1.4.0
-- 网站部署提交编号：eccce35ff01a301f6d098ecb6039bde05d297f4d
+- 网站部署提交编号：bcf9254081889f80a8a7bfb6cbbedc8f3619b4a7
 - 夜间最近已保存批次版本：unified-v2-macd-trigger-1.4.0
 - 夜间批次编号：2024-11-25_to_2024-12-01
 - 夜间运行提交编号：未知
