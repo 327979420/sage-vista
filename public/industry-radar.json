@@ -42741,27 +42741,45 @@
         "symbol": "DRIV",
         "as_of": "2026-12-02",
         "model_version": "theme-etf-position-v1",
-        "available": false,
+        "available": true,
         "favorable_setup": false,
         "candidate_weight": 0,
-        "state": "Unavailable",
-        "reason": "exact_as_of_or_history_unavailable",
-        "latest_bar": "2026-12-01",
-        "row_count": 275,
-        "source_sha256": "bd99c4671b737c5177548b576797d6b9c756b07277ecd1a1f64eb16fcd70cdc7"
+        "state": "Weak Or Unconfirmed",
+        "close": 27.4138,
+        "prior_60d_high": 34.709,
+        "pullback_from_60d_high": 0.266114,
+        "support_levels": [
+          "EMA21"
+        ],
+        "long_trend_qualified": false,
+        "macd_bullish": true,
+        "recent_macd_bull_cross": true,
+        "rule": "long trend + 5%-25% pullback from prior 60-session high + within 3% of EMA21/50/200",
+        "latest_bar": "2026-12-02",
+        "row_count": 276,
+        "source_sha256": "2f961c42977b9e149c8d97165ba54b450f37a9a6d4335987c42f583a3d00ca5b"
       },
       "FINX": {
         "symbol": "FINX",
         "as_of": "2026-12-02",
         "model_version": "theme-etf-position-v1",
-        "available": false,
+        "available": true,
         "favorable_setup": false,
         "candidate_weight": 0,
-        "state": "Unavailable",
-        "reason": "exact_as_of_or_history_unavailable",
-        "latest_bar": "2026-12-01",
-        "row_count": 275,
-        "source_sha256": "f58359448e2a3d2287f740f25fac88342ed42cab78de230f60b7db2cd58dc946"
+        "state": "Weak Or Unconfirmed",
+        "close": 23.13,
+        "prior_60d_high": 26.7,
+        "pullback_from_60d_high": 0.154345,
+        "support_levels": [
+          "EMA21"
+        ],
+        "long_trend_qualified": false,
+        "macd_bullish": true,
+        "recent_macd_bull_cross": true,
+        "rule": "long trend + 5%-25% pullback from prior 60-session high + within 3% of EMA21/50/200",
+        "latest_bar": "2026-12-02",
+        "row_count": 276,
+        "source_sha256": "14dcb38904465c229430b282f054dea398f879a7be9afb27cde981e6b6fa0396"
       },
       "GRID": {
         "symbol": "GRID",
@@ -42859,14 +42877,23 @@
         "symbol": "LIT",
         "as_of": "2026-12-02",
         "model_version": "theme-etf-position-v1",
-        "available": false,
+        "available": true,
         "favorable_setup": false,
         "candidate_weight": 0,
-        "state": "Unavailable",
-        "reason": "exact_as_of_or_history_unavailable",
-        "latest_bar": "2026-12-01",
-        "row_count": 275,
-        "source_sha256": "a82a551d5f103016e68926f1b566e6ebadc667d83df1ef5a38e5900514469bbd"
+        "state": "Weak Or Unconfirmed",
+        "close": 56.53,
+        "prior_60d_high": 73.79,
+        "pullback_from_60d_high": 0.305325,
+        "support_levels": [
+          "EMA21"
+        ],
+        "long_trend_qualified": false,
+        "macd_bullish": true,
+        "recent_macd_bull_cross": true,
+        "rule": "long trend + 5%-25% pullback from prior 60-session high + within 3% of EMA21/50/200",
+        "latest_bar": "2026-12-02",
+        "row_count": 276,
+        "source_sha256": "5801ff0c101242c10e0e77f439c66b77188167cad40518cc8ab7f59d1c8cc622"
       },
       "PAVE": {
         "symbol": "PAVE",
@@ -52782,7 +52809,7 @@
     "coverage": {
       "themes": 26,
       "reference_etfs": 21,
-      "available_etfs": 18,
+      "available_etfs": 21,
       "dated_membership_themes": 19
     },
     "audit": {
