@@ -1,7 +1,7 @@
 {
  "id": "triangle-forward-v1",
  "version": "3w-1.9",
- "computed_at": "2026-12-03T04:40:54+00:00",
+ "computed_at": "2026-12-04T04:40:58+00:00",
  "summary": {
   "signals": 17,
   "judged": 0,
@@ -10,7 +10,7 @@
    "wins": 1,
    "mean_R": -0.0355,
    "sum_R": -0.107,
-   "random_mean_R": -0.6314
+   "random_mean_R": -0.5604
   },
   "user_do": {
    "trades": 0
@@ -64,22 +64,22 @@
    "R": 1.8934,
    "r19": {
     "status": "open",
-    "R": 1.6163
+    "R": 1.8081
    },
    "fill": "2026-10-26",
    "exit": "2026-11-20",
-   "random_R": -0.4116
+   "random_R": -0.1987
   },
   {
    "id": "52a8813ff8",
    "status": "open",
-   "R": 1.0205,
+   "R": 0.6138,
    "r19": {
     "status": "open",
-    "R": 1.0205
+    "R": 0.6138
    },
    "fill": "2026-10-29",
-   "exit": "2026-12-02",
+   "exit": "2026-12-03",
    "random_R": 0.3245
   },
   {
@@ -135,11 +135,11 @@
    "r19": {
     "status": "loss",
     "R": -1.0,
-    "random_R": -0.3002
+    "random_R": -0.337
    },
    "fill": "2026-10-27",
    "exit": "2026-10-28",
-   "random_R": -1.1196
+   "random_R": -1.1195
   },
   {
    "id": "eb628bec31",
