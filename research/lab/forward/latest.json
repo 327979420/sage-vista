@@ -1,26 +1,26 @@
 {
  "id": "forward-v1",
- "computed_at": "2026-12-03T10:14:36+00:00",
- "as_of": "2026-12-02",
- "sessions": 37,
+ "computed_at": "2026-12-04T04:39:33+00:00",
+ "as_of": "2026-12-03",
+ "sessions": 38,
  "start": "2026-10-12",
  "portfolios": {
   "SPY": {
    "label": "S&P 500 only (benchmark)",
-   "value": 94779.26,
-   "return": -0.052207,
+   "value": 94820.31,
+   "return": -0.051797,
    "max_drawdown": 0.115128,
-   "sharpe": -1.361,
+   "sharpe": -1.3314,
    "weights": {
     "SPY": 1.0
    }
   },
   "PERM": {
    "label": "Permanent Portfolio, 25% each (confirmed core)",
-   "value": 96516.02,
-   "return": -0.03484,
+   "value": 97029.52,
+   "return": -0.029705,
    "max_drawdown": 0.058438,
-   "sharpe": -2.12,
+   "sharpe": -1.7419,
    "weights": {
     "GLD": 0.25,
     "SHY": 0.25,
@@ -30,10 +30,10 @@
   },
   "PERM-CASH5": {
    "label": "Permanent core with a 5% cash reserve (in short-term Treasuries)",
-   "value": 96712.05,
-   "return": -0.032879,
+   "value": 97199.26,
+   "return": -0.028007,
    "max_drawdown": 0.055498,
-   "sharpe": -2.1092,
+   "sharpe": -1.7311,
    "weights": {
     "GLD": 0.2375,
     "SHY": 0.2875,
@@ -43,10 +43,10 @@
   },
   "6040": {
    "label": "60/40 stocks and bonds",
-   "value": 97397.96,
-   "return": -0.02602,
+   "value": 97431.11,
+   "return": -0.025689,
    "max_drawdown": 0.061222,
-   "sharpe": -1.2218,
+   "sharpe": -1.1851,
    "weights": {
     "AGG": 0.4,
     "SPY": 0.6
@@ -54,13 +54,14 @@
   },
   "PERM-ALL-TSMOM": {
    "label": "Permanent core with stocks, long bonds and gold each stepped by 1/3/12-month trend (E3 candidate)",
-   "value": 97862.87,
-   "return": -0.021371,
+   "value": 97820.83,
+   "return": -0.021792,
    "max_drawdown": 0.027544,
-   "sharpe": -2.7546,
+   "sharpe": -2.7322,
    "weights": {
-    "SHY": 0.9167,
-    "SPY": 0.0833
+    "SHY": 0.8333,
+    "SPY": 0.0833,
+    "TLT": 0.0833
    }
   }
  }
