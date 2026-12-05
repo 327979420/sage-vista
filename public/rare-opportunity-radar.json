@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T22:27:22.596752+00:00",
-  "as_of": "2026-12-03",
+  "generated_at": "2026-12-04T23:52:28.842139+00:00",
+  "as_of": "2026-12-04",
   "status": "research_observation_only",
   "registry_version": "0.10.0",
   "factor_source": "canonical_daily_snapshot",
@@ -12,7 +12,7 @@
   "policy": "5分为稀有观察，6分或以上为极稀有观察；不是买入信号，不显示为已验证胜率。",
   "scan": {
     "frequency": "每个美国交易日收盘后",
-    "universe_scanned": 1894,
+    "universe_scanned": 1897,
     "minimum_price": 5,
     "minimum_dollar_volume": 10000000,
     "future_data_used": false
