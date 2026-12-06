@@ -1,6 +1,6 @@
 {
  "id": "forward-v1",
- "computed_at": "2026-12-05T17:14:35+00:00",
+ "computed_at": "2026-12-06T14:00:04+00:00",
  "as_of": "2026-12-04",
  "sessions": 39,
  "start": "2026-10-12",
@@ -20,7 +20,7 @@
    "value": 97190.93,
    "return": -0.028091,
    "max_drawdown": 0.058438,
-   "sharpe": -1.6287,
+   "sharpe": -1.6175,
    "weights": {
     "GLD": 0.25,
     "SHY": 0.25,
@@ -33,7 +33,7 @@
    "value": 97361.27,
    "return": -0.026387,
    "max_drawdown": 0.055498,
-   "sharpe": -1.6133,
+   "sharpe": -1.6009,
    "weights": {
     "GLD": 0.2375,
     "SHY": 0.2875,
@@ -54,13 +54,14 @@
   },
   "PERM-ALL-TSMOM": {
    "label": "Permanent core with stocks, long bonds and gold each stepped by 1/3/12-month trend (E3 candidate)",
-   "value": 97886.93,
-   "return": -0.021131,
+   "value": 97903.24,
+   "return": -0.020968,
    "max_drawdown": 0.027544,
-   "sharpe": -2.6506,
+   "sharpe": -2.5125,
    "weights": {
-    "SHY": 0.9167,
-    "SPY": 0.0833
+    "SHY": 0.8333,
+    "SPY": 0.0833,
+    "TLT": 0.0833
    }
   }
  }
