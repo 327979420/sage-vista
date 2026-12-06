@@ -64,3 +64,14 @@ def last_session_of_month(market, day):
     if i < 0 or sessions[i][:7] != day[:7]:
         raise ValueError('month outside calendar coverage')
     return sessions[i]
+
+
+def settled_session(market, now):
+    """Last session whose daily bar is final: the 23:30-04:30 UTC update window after its close has ended.
+
+    A provider may serve a provisional bar minutes after the close; a record that keeps the first value it sees must not use it.
+    """
+    if now.tzinfo is None:
+        raise ValueError('settled_session needs an aware time')
+    day = (now.astimezone(dt.timezone.utc) - dt.timedelta(hours=4, minutes=30)).date().isoformat()
+    return previous_session(market, day)
