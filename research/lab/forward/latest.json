@@ -1,6 +1,6 @@
 {
  "id": "forward-v1",
- "computed_at": "2026-12-08T04:40:09+00:00",
+ "computed_at": "2026-12-08T16:00:41+00:00",
  "as_of": "2026-12-07",
  "sessions": 40,
  "start": "2026-10-12",
@@ -20,7 +20,7 @@
    "value": 96975.76,
    "return": -0.030242,
    "max_drawdown": 0.058438,
-   "sharpe": -1.7326,
+   "sharpe": -1.7368,
    "weights": {
     "GLD": 0.25,
     "SHY": 0.25,
@@ -33,7 +33,7 @@
    "value": 97157.47,
    "return": -0.028425,
    "max_drawdown": 0.055498,
-   "sharpe": -1.7159,
+   "sharpe": -1.7212,
    "weights": {
     "GLD": 0.2375,
     "SHY": 0.2875,
@@ -57,7 +57,7 @@
    "value": 97820.96,
    "return": -0.02179,
    "max_drawdown": 0.027544,
-   "sharpe": -2.6289,
+   "sharpe": -2.7016,
    "weights": {
     "SHY": 0.9167,
     "SPY": 0.0833
