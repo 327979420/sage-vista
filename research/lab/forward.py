@@ -18,7 +18,7 @@ import json
 import pathlib
 import subprocess
 
-from research.lab import account, allocation, datasets
+from research.lab import account, allocation, calendars, datasets
 from services.scanner.macd_factor_backtest import adjusted_rows
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -94,20 +94,21 @@ def publish(config, snapshot, now, attempts=3):
     raise RuntimeError("could not publish forward accounts after retries")
 
 
-def main(argv=None):
+def main(argv=None, now=None):
     from research.lab.run_queue import in_eod_window
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args(argv)
     config = json.loads(CONFIG.read_text())
-    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    now = now or dt.datetime.now(dt.timezone.utc)
+    today = now.date().isoformat()
     if today < config["start"]:
         print(f"Forward accounts start on {config['start']}; nothing to record yet.")
         return
-    if args.publish and in_eod_window():
+    if args.publish and in_eod_window(now):
         print("Inside the 23:30-04:30 UTC EOD window; nothing published.")
         return
-    snapshot = compute(config, fetch_prices(config))
+    snapshot = compute(config, fetch_prices(config), calendars.settled_session("XNYS", now))
     if snapshot is None:
         print("No session since the start yet.")
         return
