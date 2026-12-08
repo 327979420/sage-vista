@@ -1,16 +1,16 @@
 {
  "id": "triangle-forward-v1",
  "version": "3w-1.9",
- "computed_at": "2026-12-07T16:26:48+00:00",
+ "computed_at": "2026-12-08T04:41:55+00:00",
  "summary": {
-  "signals": 17,
+  "signals": 20,
   "judged": 0,
   "all": {
    "trades": 3,
    "wins": 1,
    "mean_R": -0.0355,
    "sum_R": -0.107,
-   "random_mean_R": -0.5604
+   "random_mean_R": -0.5139
   },
   "user_do": {
    "trades": 0
@@ -30,7 +30,7 @@
   "rule19_user_do": {
    "trades": 0
   },
-  "open": 1
+  "open": 2
  },
  "outcomes": [
   {
@@ -39,7 +39,24 @@
    "why": "R:R under 1.5"
   },
   {
+   "id": "0e1c66cf8a",
+   "status": "open",
+   "R": -0.0678,
+   "r19": {
+    "status": "open",
+    "R": -0.0678
+   },
+   "fill": "2026-11-30",
+   "exit": "2026-12-07",
+   "random_R": -1.0
+  },
+  {
    "id": "0fa20d5687",
+   "status": "skipped",
+   "why": "R:R under 1.5"
+  },
+  {
+   "id": "126e809a35",
    "status": "skipped",
    "why": "R:R under 1.5"
   },
@@ -64,23 +81,28 @@
    "R": 1.8934,
    "r19": {
     "status": "open",
-    "R": 1.8537
+    "R": 2.0577
    },
    "fill": "2026-10-26",
    "exit": "2026-11-20",
-   "random_R": -0.1987
+   "random_R": -0.0592
+  },
+  {
+   "id": "51bf9cee95",
+   "status": "skipped",
+   "why": "monthly veto"
   },
   {
    "id": "52a8813ff8",
    "status": "open",
-   "R": 0.6539,
+   "R": 0.8819,
    "r19": {
     "status": "open",
-    "R": 0.6539
+    "R": 0.8819
    },
    "fill": "2026-10-29",
-   "exit": "2026-12-04",
-   "random_R": 0.4332
+   "exit": "2026-12-07",
+   "random_R": 0.5318
   },
   {
    "id": "61931583f7",
