@@ -8,23 +8,23 @@
   "direction": "backward",
   "step": "natural_week",
   "target_start": "2000-01-01",
-  "scanned_start": "2024-10-14",
+  "scanned_start": "2024-10-07",
   "coverage": {
-    "start": "2024-10-14",
+    "start": "2024-10-07",
     "end": "2026-12-07",
-    "sessions": 529
+    "sessions": 534
   },
   "next_window": {
-    "label": "2024-10-07_to_2024-10-13",
-    "start": "2024-10-07",
-    "end": "2024-10-13"
+    "label": "2024-09-30_to_2024-10-06",
+    "start": "2024-09-30",
+    "end": "2024-10-06"
   },
   "last_successful_batch": {
-    "batch_id": "2024-10-14_to_2024-10-20",
-    "start": "2024-10-14",
-    "end": "2024-10-20",
+    "batch_id": "2024-10-07_to_2024-10-13",
+    "start": "2024-10-07",
+    "end": "2024-10-13",
     "sessions": 5,
-    "completed_at": "2026-12-08T00:48:39Z",
+    "completed_at": "2026-12-08T22:40:27Z",
     "model_versions": [
       "unified-v2-macd-trigger-1.4.0"
     ],
@@ -1053,6 +1053,21 @@
       ],
       "source": "nightly_resumable_week",
       "time_source": "workflow_completion"
+    },
+    {
+      "batch_id": "2024-10-07_to_2024-10-13",
+      "start": "2024-10-07",
+      "end": "2024-10-13",
+      "sessions": 5,
+      "completed_at": "2026-12-08T22:40:27Z",
+      "model_versions": [
+        "unified-v2-macd-trigger-1.4.0"
+      ],
+      "factor_registry_versions": [
+        "0.10.0"
+      ],
+      "source": "nightly_resumable_week",
+      "time_source": "workflow_completion"
     }
   ],
   "active_rules": {
@@ -1068,5 +1083,5 @@
     "weekly_artifact_saved_before_merge": true,
     "failure_does_not_advance_progress": true
   },
-  "updated_at": "2026-12-08T00:48:39Z"
+  "updated_at": "2026-12-08T22:40:27Z"
 }
