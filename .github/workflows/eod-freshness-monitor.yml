@@ -41,6 +41,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"],"a") as out:
               out.write(f"result={result['result']}\n")
               out.write(f"provider_latest={result['provider_latest']}\n")
+              out.write(f"expected={result['expected']}\n")
           PY
       - name: Dispatch one idempotent recovery update
         if: steps.freshness.outputs.result == 'stale'
@@ -51,10 +52,10 @@ jobs:
         if: steps.freshness.outputs.result == 'stale'
         env:
           GH_TOKEN: ${{ github.token }}
-          PROVIDER_LATEST: ${{ steps.freshness.outputs.provider_latest }}
+          EXPECTED: ${{ steps.freshness.outputs.expected }}
         shell: bash
         run: |
-          title="EOD freshness stale: provider ${PROVIDER_LATEST}"
+          title="EOD freshness stale: expected ${EXPECTED}"
           existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq length)
           if [ "$existing" = "0" ]; then
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file freshness-result.json
