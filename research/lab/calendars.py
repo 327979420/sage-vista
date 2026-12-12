@@ -75,3 +75,42 @@ def settled_session(market, now):
         raise ValueError('settled_session needs an aware time')
     day = (now.astimezone(dt.timezone.utc) - dt.timedelta(hours=4, minutes=30)).date().isoformat()
     return previous_session(market, day)
+
+
+NYSE_CLOSE_LOCAL = dt.time(16, 0)
+
+
+def nyse_close(day):
+    """UTC close of an XNYS session: the exported early close, else 16:00 New York time."""
+    from zoneinfo import ZoneInfo
+    if not is_session('XNYS', day):
+        raise ValueError(f'not an XNYS session: {day}')
+    early = _load('XNYS')['early_closes'].get(day)
+    if early:
+        return dt.datetime.fromisoformat(early)
+    local = dt.datetime.combine(dt.date.fromisoformat(day), NYSE_CLOSE_LOCAL, ZoneInfo('America/New_York'))
+    return local.astimezone(dt.timezone.utc)
+
+
+def awaiting_settlement(now):
+    """True between an XNYS close and the end of the 23:30-04:30 UTC window that settles it.
+
+    A run in that gap can only see a provisional bar for the session that just closed; the
+    lab's guards then refuse to publish and the run fails. Scheduled backup runs skip it.
+    """
+    if now.tzinfo is None:
+        raise ValueError('awaiting_settlement needs an aware time')
+    from zoneinfo import ZoneInfo
+    today = now.astimezone(ZoneInfo('America/New_York')).date().isoformat()
+    if is_session('XNYS', today) and now >= nyse_close(today):
+        closed = today
+    else:
+        closed = previous_session('XNYS', today)
+    return closed > settled_session('XNYS', now)
+
+
+if __name__ == '__main__':
+    import sys
+    if sys.argv[1:] != ['awaiting-settlement']:
+        raise SystemExit('usage: python3 -m research.lab.calendars awaiting-settlement')
+    print('true' if awaiting_settlement(dt.datetime.now(dt.timezone.utc)) else 'false')
