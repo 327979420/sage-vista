@@ -28,6 +28,8 @@ jobs:
   # GitHub starts these backup crons hours late. Between an NYSE close and the end of the window that
   # settles it, the lab's guards would refuse to publish and the run would fail; a late backup run
   # in that gap is skipped instead (the 04:37 Cloudflare dispatch and the next backup cover the day).
+  # The app-data step also refuses inside 23:30-04:30 UTC on any day, so a run that starts from
+  # 23:00 UTC (weekend nights included) is skipped as well.
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -42,15 +44,15 @@ jobs:
           sparse-checkout: |
             research/lab
             data/calendars
-      - name: Skip a late backup run while the last session is not settled
+      - name: Skip a late backup run near the EOD window or while the last session is not settled
         id: check
         shell: bash
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "proceed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          waiting=$(python3 -m research.lab.calendars awaiting-settlement)
-          if [ "$waiting" = "true" ]; then
+          skip=$(python3 -m research.lab.calendars skip-late-backup)
+          if [ "$skip" = "true" ]; then
             echo "proceed=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Late scheduled run between the NYSE close and 04:30 UTC: skipped, nothing to publish yet."
+            echo "::notice::Late scheduled run after the NYSE close or from 23:00 UTC, before 04:30 UTC: skipped, nothing to publish yet."
           else
             echo "proceed=true" >> "$GITHUB_OUTPUT"
           fi
