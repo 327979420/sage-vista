@@ -109,8 +109,33 @@ def awaiting_settlement(now):
     return closed > settled_session('XNYS', now)
 
 
+LATE_BACKUP_MARGIN = dt.timedelta(minutes=30)
+
+
+def _in_eod_window(t):
+    """Same rule as run_queue.in_eod_window, kept here so the gate needs only this file."""
+    t = t.astimezone(dt.timezone.utc)
+    minutes = t.hour * 60 + t.minute
+    return minutes >= 23 * 60 + 30 or minutes < 4 * 60 + 30
+
+
+def skip_late_backup(now):
+    """True when a late scheduled backup run of the research lab should not start.
+
+    Either the last session is not settled yet, or the 23:30-04:30 UTC window is open or opens
+    within 30 minutes: the app-data step refuses to publish inside it whatever the day, so late
+    runs on weekend nights failed too (12-13 00:06 and 23:45 UTC). A run reaches that step
+    4-10 minutes after it starts.
+    """
+    if now.tzinfo is None:
+        raise ValueError('skip_late_backup needs an aware time')
+    near_window = _in_eod_window(now) or _in_eod_window(now + LATE_BACKUP_MARGIN)
+    return near_window or awaiting_settlement(now)
+
+
 if __name__ == '__main__':
     import sys
-    if sys.argv[1:] != ['awaiting-settlement']:
-        raise SystemExit('usage: python3 -m research.lab.calendars awaiting-settlement')
-    print('true' if awaiting_settlement(dt.datetime.now(dt.timezone.utc)) else 'false')
+    checks = {'awaiting-settlement': awaiting_settlement, 'skip-late-backup': skip_late_backup}
+    if len(sys.argv) != 2 or sys.argv[1] not in checks:
+        raise SystemExit('usage: python3 -m research.lab.calendars awaiting-settlement|skip-late-backup')
+    print('true' if checks[sys.argv[1]](dt.datetime.now(dt.timezone.utc)) else 'false')
