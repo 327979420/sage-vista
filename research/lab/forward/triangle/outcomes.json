@@ -1,16 +1,16 @@
 {
  "id": "triangle-forward-v1",
  "version": "3w-1.9",
- "computed_at": "2026-12-15T04:40:17+00:00",
+ "computed_at": "2026-12-16T04:41:10+00:00",
  "summary": {
   "signals": 23,
   "judged": 0,
   "all": {
-   "trades": 3,
+   "trades": 4,
    "wins": 1,
-   "mean_R": -0.0355,
-   "sum_R": -0.107,
-   "random_mean_R": -0.4441
+   "mean_R": -0.2767,
+   "sum_R": -1.107,
+   "random_mean_R": -0.6124
   },
   "user_do": {
    "trades": 0
@@ -30,7 +30,7 @@
   "rule19_user_do": {
    "trades": 0
   },
-  "open": 3
+  "open": 2
  },
  "outcomes": [
   {
@@ -40,15 +40,16 @@
   },
   {
    "id": "0e1c66cf8a",
-   "status": "open",
-   "R": -0.7079,
+   "status": "loss",
+   "R": -1.0,
    "r19": {
-    "status": "open",
-    "R": -0.7079
+    "status": "loss",
+    "R": -1.0,
+    "random_R": -1.0268
    },
    "fill": "2026-11-30",
-   "exit": "2026-12-14",
-   "random_R": -1.0376
+   "exit": "2026-12-15",
+   "random_R": -1.0268
   },
   {
    "id": "0fa20d5687",
@@ -81,11 +82,11 @@
    "R": 1.8934,
    "r19": {
     "status": "open",
-    "R": 2.1629
+    "R": 1.9408
    },
    "fill": "2026-10-26",
    "exit": "2026-11-20",
-   "random_R": -0.0592
+   "random_R": -0.118
   },
   {
    "id": "51bf9cee95",
@@ -95,14 +96,14 @@
   {
    "id": "52a8813ff8",
    "status": "open",
-   "R": 0.4533,
+   "R": -0.3018,
    "r19": {
     "status": "open",
-    "R": 0.4533
+    "R": -0.3018
    },
    "fill": "2026-10-29",
-   "exit": "2026-12-14",
-   "random_R": 0.436
+   "exit": "2026-12-15",
+   "random_R": 0.3515
   },
   {
    "id": "61931583f7",
@@ -143,7 +144,7 @@
    },
    "fill": "2026-10-26",
    "exit": "2026-11-16",
-   "random_R": -0.3983
+   "random_R": -0.43
   },
   {
    "id": "998494ee77",
@@ -176,13 +177,13 @@
   {
    "id": "c43badc78d",
    "status": "open",
-   "R": -0.2952,
+   "R": -0.1699,
    "r19": {
     "status": "open",
-    "R": -0.2952
+    "R": -0.1699
    },
    "fill": "2026-12-14",
-   "exit": "2026-12-14",
+   "exit": "2026-12-15",
    "random_R": -1.0
   },
   {
@@ -190,7 +191,7 @@
    "status": "cancelled",
    "why": "target before the fill",
    "r19": {
-    "status": "waiting"
+    "status": "cancelled"
    }
   },
   {
