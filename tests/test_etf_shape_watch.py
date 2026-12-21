@@ -12,7 +12,6 @@ from services.scanner import etf_shape_watch as E
 from services.scanner.cr056_inputs import normalized_comparison_rows
 
 AS_OF = '2026-12-18'  # a Friday: its week is complete
-WORKFLOW = pathlib.Path(__file__).parents[1] / '.github/workflows/daily-eod.yml'
 
 
 def synthetic(keys, *, as_of=AS_OF, weeks=300):
@@ -157,16 +156,6 @@ def change_copy(payload, change):
     copied = copy.deepcopy(payload)
     change(copied)
     return copied
-
-
-class WorkflowTests(unittest.TestCase):
-    def test_daily_update_runs_the_watch_without_blocking_the_release(self):
-        text = WORKFLOW.read_text()
-        self.assertIn('python3 -m services.scanner.etf_shape_watch --as-of "${{ steps.update_result.outputs.as_of }}" '
-                      '--out public/etf-shape-watch.json > etf-shape-result.json || echo \'{"result":"failed"}\' > etf-shape-result.json', text)
-        self.assertIn('if [ -f public/etf-shape-watch.json ]; then git add public/etf-shape-watch.json; fi', text)
-        # The release gate never reads the ETF result, so a failed watch cannot hold back the update.
-        self.assertNotIn('etf-shape', text.split("python3 - <<'PYCODE'", 1)[1].split('PYCODE\n', 1)[0])
 
 
 if __name__ == '__main__':

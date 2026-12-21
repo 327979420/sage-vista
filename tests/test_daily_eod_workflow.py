@@ -51,6 +51,12 @@ class DailyEodWorkflowTests(unittest.TestCase):
    self.assertLess(step,text.index(f"name: {later}"))
   self.assertGreater(step,text.index("name: Refresh pre-deployment machine status"))
 
+ def test_etf_shape_watch_runs_without_blocking_the_release(self):
+  text=WORKFLOW.read_text()
+  self.assertIn('python3 -m services.scanner.etf_shape_watch --as-of "${{ steps.update_result.outputs.as_of }}" --out public/etf-shape-watch.json > etf-shape-result.json || echo \'{"result":"failed"}\' > etf-shape-result.json',text)
+  self.assertIn('if [ -f public/etf-shape-watch.json ]; then git add public/etf-shape-watch.json; fi',text)
+  # The release gate never reads the ETF result, so a failed watch cannot hold back the update.
+  self.assertNotIn('etf-shape',text.split("python3 - <<'PYCODE'",1)[1].split('PYCODE\n',1)[0])
  def test_untranslated_text_is_reported_but_never_blocks_release(self):
   text=WORKFLOW.read_text()
   step=text.split("name: Report untranslated English text (warning only)",1)[1].split("      - name:",1)[0]
