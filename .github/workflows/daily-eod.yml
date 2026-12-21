@@ -139,6 +139,8 @@ jobs:
         run: |
           python3 -m services.scanner.cr056_daily --as-of "${{ steps.update_result.outputs.as_of }}" > cr056-update-result.json
           python3 -m services.scanner.daily_shape_picker --live --as-of "${{ steps.update_result.outputs.as_of }}" --index-path work/cr056-daily/cache/index.json --out public/daily-shape-picker.json > picker-update-result.json
+          # ETF shape watch is observation only: a failure keeps the previous file and never blocks the release.
+          python3 -m services.scanner.etf_shape_watch --as-of "${{ steps.update_result.outputs.as_of }}" --out public/etf-shape-watch.json > etf-shape-result.json || echo '{"result":"failed"}' > etf-shape-result.json
           python3 -m services.scanner.market_internals_daily --as-of "${{ steps.update_result.outputs.as_of }}" > market-update-result.json
           python3 -m services.scanner.market_external --as-of "${{ steps.update_result.outputs.as_of }}" > market-external-update-result.json
           python3 -m services.scanner.market_cockpit --as-of "${{ steps.update_result.outputs.as_of }}" > market-cockpit-update-result.json
@@ -188,6 +190,7 @@ jobs:
           path: |
             cr056-update-result.json
             picker-update-result.json
+            etf-shape-result.json
             work/cr056-daily/daily-report.json.gz
             work/cr056-daily/input-report.json
           if-no-files-found: warn
@@ -259,6 +262,7 @@ jobs:
           git add data/market public/market-internals.json public/market-external.json public/market-cockpit.json public/resonance-tracker.json public/favorite-pattern.json public/daily-shape-picker.json public/daily-factor-snapshot.json public/rare-opportunity-radar.json public/industry-radar.json public/market-etf-watch.json public/signal-history.json.gz public/signal-history-summary.json public/update-status.json public/factor-registry.json public/unified-v2-rankings.json.gz public/unified-v2-latest.json public/opportunity-ledger.json public/opportunity-ledger-latest.json public/cr056-ranking.json automation/cr056-watch-state.json.gz docs/CURRENT_STATUS_ZH.md public/app/ticket-example.json
           if [ -f public/cr056-factor-details.json.gz ]; then git add public/cr056-factor-details.json.gz; fi
           if [ -f public/stock-index.json ]; then git add public/stock-index.json; fi
+          if [ -f public/etf-shape-watch.json ]; then git add public/etf-shape-watch.json; fi
           if [ -d research/generated/cr056-daily ]; then git add research/generated/cr056-daily; fi
           if ! git diff --cached --quiet; then
             git commit -m "data: EOD update ${{ steps.update_result.outputs.as_of }}"

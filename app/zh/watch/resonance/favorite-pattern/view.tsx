@@ -4,9 +4,9 @@ import {Localized, useLocale} from '../../../../i18n/locale';
 import {useEffect, useMemo, useState} from "react";
 import {TrackerShell} from "../tracker-ui";
 import SetupWall from "./terminal";
+import {ShapeChart, money, type Bar, type Anchor} from "./shape-chart";
+import EtfWatch, {type EtfWatchData} from "./etf-watch";
 
-type Bar = {date:string; open:number; high:number; low:number; close:number; volume:number};
-type Anchor = {date:string; confirmed_at:string; price:number};
 type Shape = {
   symbol:string; as_of:string; activity_rank:number; price:number; state:string; state_zh:string;
   shape_zh:string; explanation_zh:string; invalidation_price:number; chart:Bar[];
@@ -21,34 +21,12 @@ type Picker = {
 };
 class PickerLoadError extends Error {}
 
-const money = (n:number)=>`$${n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}`;
 export const turnover = (n:number, locale: "zh"|"en" = "zh")=>locale==="en"?`$${(n/(n>=1e9?1e9:1e6)).toLocaleString("en-US",{maximumFractionDigits:1})}${n>=1e9?"B":"M"}`:n>=1e8?`${(n/1e8).toFixed(1)} 亿美元`:`${(n/1e4).toFixed(0)} 万美元`;
-
-function ShapeChart({row}:{row:Shape}) {
-  const anchors = [...row.bottom.anchors,...(row.three_push?.anchors??[])];
-  const first = row.chart.findIndex(bar=>anchors.some(a=>a.date===bar.date));
-  const bars = row.chart.slice(Math.max(0,first-10));
-  const width=1120,height=380;
-  const minimum=Math.min(...bars.map(b=>b.low),row.bottom.zone_lower);
-  const maximum=Math.max(...bars.map(b=>b.high),row.bottom.zone_upper);
-  const spread=Math.max(maximum-minimum,.01),low=minimum-spread*.08,high=maximum+spread*.14;
-  const x=(i:number)=>65+i/Math.max(1,bars.length-1)*(width-100);
-  const y=(price:number)=>22+(high-price)/(high-low)*(height-65);
-  const index=(day:string)=>bars.findIndex(b=>b.date===day);
-  const line=row.three_push;
-  return <Localized><div className="shapeChartFrame"><div className="shapeChartScroll"><svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${row.symbol} 日线形态：底部确认与三推标注`}>
-    {[0,1,2,3,4].map(step=>{const value=low+(high-low)*step/4;return <g key={step}><line x1="60" x2="1090" y1={y(value)} y2={y(value)} stroke="#e2e8f0"/><text x="5" y={y(value)+4}>{value.toFixed(2)}</text></g>})}
-    <rect x="60" y={y(row.bottom.zone_upper)} width="1030" height={y(row.bottom.zone_lower)-y(row.bottom.zone_upper)} fill="#d1fae5" opacity=".65"/>
-    {bars.map((b,i)=>{const color=b.close>=b.open?"#047857":"#dc2626";return <g key={b.date}><title>{`${b.date} 开 ${money(b.open)} 高 ${money(b.high)} 低 ${money(b.low)} 收 ${money(b.close)}`}</title><line x1={x(i)} x2={x(i)} y1={y(b.high)} y2={y(b.low)} stroke={color}/><rect x={x(i)-2.5} y={Math.min(y(b.open),y(b.close))} width="5" height={Math.max(1,Math.abs(y(b.open)-y(b.close)))} fill={color}/></g>})}
-    {line&&<line x1={x(index(line.anchors[0].date))} y1={y(line.anchors[0].price)} x2={x(bars.length-1)} y2={y(line.level)} stroke="#7c3aed" strokeWidth="2"/>}
-    {[{name:"底",points:row.bottom.anchors},{name:"推",points:line?.anchors??[]}].map(group=>group.points.map((a,i)=><g key={`${group.name}-${a.date}`}><circle cx={x(index(a.date))} cy={y(a.price)} r="5" fill="#1d4ed8"/><text x={x(index(a.date))} y={y(a.price)+(group.name==="底"?20:-12)} textAnchor="middle">{group.name}{i+1}</text>{group.name==="底"&&<path d={`M ${x(index(a.confirmed_at))-4} ${y(a.price)-10} l 4 -6 l 4 6 Z`} fill="#b45309"/>}</g>))}
-    <text x="1080" y={y(row.bottom.zone_lower)+15} textAnchor="end">支撑区下沿 {money(row.bottom.zone_lower)}</text>
-    <text x="65" y="375">{bars[0].date}</text><text x="1080" y="375" textAnchor="end">{bars.at(-1)?.date}</text>
-  </svg></div><p className="shapeLegend">绿色区域：支撑区 · 紫线：三推下降线 · 蓝点：已确认转折 · 棕三角：底部确认日</p></div></Localized>;
-}
 
 export default function FavoritePatternPage() {
   const [data,setData]=useState<Picker|null>(null);
+  const [etf,setEtf]=useState<EtfWatchData|null>(null);
+  const [latest,setLatest]=useState<string|undefined>();
   const [error,setError]=useState("");
   const [attempt,setAttempt]=useState(0);
   useEffect(()=>{
@@ -58,14 +36,17 @@ export default function FavoritePatternPage() {
       .then(([picker,status])=>{
         if(picker.version!=="daily-shape-picker-v1"||!Array.isArray(picker.rows))throw new PickerLoadError("形态数据格式有误，正在等待完整更新。");
         if(picker.as_of!==status.source_latest_complete_date)throw new PickerLoadError(`形态数据仍停留在 ${picker.as_of}，尚未与最新收盘日同步。`);
-        if(!controller.signal.aborted)setData(picker);
+        if(!controller.signal.aborted){setData(picker);setLatest(status.source_latest_complete_date);}
       }).catch(e=>{if(!controller.signal.aborted)setError(e instanceof PickerLoadError?e.message:"形态数据暂时无法读取，请重试。")});
+    // The ETF watch is optional: if it is missing or malformed the stock setups still load.
+    fetch("/etf-shape-watch.json",{cache:"no-store",signal:controller.signal}).then(r=>r.ok?r.json():null)
+      .then(e=>{if(!controller.signal.aborted&&e?.version==="etf-shape-watch-v1"&&Array.isArray(e.rows))setEtf(e)}).catch(()=>{});
     return ()=>controller.abort();
   },[attempt]);
-  return <DailyPatternView data={data} error={error} onRetry={()=>{setError("");setData(null);setAttempt(n=>n+1)}}/>;
+  return <DailyPatternView data={data} error={error} etf={etf} latest={latest} onRetry={()=>{setError("");setData(null);setAttempt(n=>n+1)}}/>;
 }
 
-export function DailyPatternView({data,error="",onRetry}: {data:Picker|null;error?:string;onRetry:()=>void}) {
+export function DailyPatternView({data,error="",onRetry,etf=null,latest}: {data:Picker|null;error?:string;onRetry:()=>void;etf?:EtfWatchData|null;latest?:string}) {
   const {locale} = useLocale();
   const [query,setQuery]=useState("");
   const [group,setGroup]=useState("waiting");
@@ -77,6 +58,7 @@ export function DailyPatternView({data,error="",onRetry}: {data:Picker|null;erro
   const waiting=data?.state_counts.waiting??0;
   const tracking=(data?.rows.length??0)-waiting;
   return <Localized><TrackerShell active="我最喜欢形态" title="我最喜欢形态" subtitle="从热门股票里，快速寻找短线机会。" description="聚焦日线回调形态，优先找底部已确认、尚未突破的股票，方便你进一步看图判断。" overview>
+    {etf&&<EtfWatch data={etf} latest={latest}/>}
     {data&&!error&&<SetupWall asOf={data.as_of} rows={data.rows} counts={data.state_counts} covered={data.universe.eligible_covered_count} onPick={pick}/>}
     <div className="shapePicker" id="shape-viewer">
       {error?<div className="shapeMessage" role="alert"><p>{error}</p><button type="button" onClick={onRetry}>重新加载</button></div>:!data?<div className="shapeMessage" role="status">正在读取日线形态…</div>:<>

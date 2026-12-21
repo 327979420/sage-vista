@@ -296,6 +296,23 @@ html.svDark .shapeDetail td,html.svDark .shapeDetail th{border-bottom:1px solid 
 html.svDark .shapeNote{color:#99a1a8}
 html.svDark .shapeMessage{background:#0b0b0b;border:1px solid #272b2e;color:#9da5ad}
 @media(max-width:650px){html.svDark .shapeWorkspace>aside{border-bottom:1px solid #25282d}html.svDark .shapeChartScroll{border:1px solid #232629}}
+html.svDark .etfHead p{color:#a7afb6}
+html.svDark .etfHead small{color:#9ba2a9}
+html.svDark .etfSummary span{color:#a7afb6}
+html.svDark .etfTable{background:#0b0b0b;border:1px solid #272b2e}
+html.svDark .etfTable th,html.svDark .etfTable td{border-bottom:1px solid #232629}
+html.svDark .etfTable thead th{color:#9ba2a9}
+html.svDark .etfTable tr.etfGroup th{background:#0b0f11;color:#a7afb6}
+html.svDark .etfTable tr.notable td{background:#16140d}
+html.svDark .etfTable tr.picked td:first-child{box-shadow:inset 3px 0 0 #598bf8}
+html.svDark .etfTable td span{color:#9ba2a9}
+html.svDark .etfPill{background:#0e1013;color:#b0b9c2}
+html.svDark .etfPill.up{background:#0d1813;color:#60f0be}
+html.svDark .etfPill.hot{background:#1c1910;color:#ffbc52}
+html.svDark .etfPill.wait{background:#0c0f15;color:#7ea6d2}
+html.svDark .etfPill.off{color:#8a99a8}
+html.svDark .etfNone{color:#8a99a8}
+html.svDark .etfDetail{border:1px solid #272b2f;background:#0b0b0b}
 /* app/interface.css */
 html.svDark{--sv-ink:#7ea0d3;--sv-text:#bac0c9;--sv-muted:#a5abb3;--sv-line:#282b30;--sv-canvas:#f4f6fa;--sv-blue:#6792ea;--sv-positive:#55fcd6;--sv-negative:#e07182;--sv-caution:#edb964}
 html.svDark body,html.svDark body:has(.rtPage){background:#0c0e12}

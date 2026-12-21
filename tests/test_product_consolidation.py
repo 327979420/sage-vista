@@ -41,6 +41,7 @@ class ProductConsolidationTests(unittest.TestCase):
   consumers={
    "cr056-ranking.json":"app/zh/watch/resonance/rare-opportunities/cr056-ranking.tsx",
    "daily-shape-picker.json":"app/zh/watch/resonance/favorite-pattern/view.tsx",
+   "etf-shape-watch.json":"app/zh/watch/resonance/favorite-pattern/view.tsx",
    "update-status.json":"app/zh/watch/resonance/tracker-ui.tsx",
   }
   for asset,path in consumers.items():
