@@ -8,23 +8,23 @@
   "direction": "backward",
   "step": "natural_week",
   "target_start": "2000-01-01",
-  "scanned_start": "2024-07-08",
+  "scanned_start": "2024-07-01",
   "coverage": {
-    "start": "2024-07-08",
-    "end": "2026-12-18",
-    "sessions": 607
+    "start": "2024-07-01",
+    "end": "2026-12-21",
+    "sessions": 612
   },
   "next_window": {
-    "label": "2024-07-01_to_2024-07-07",
-    "start": "2024-07-01",
-    "end": "2024-07-07"
+    "label": "2024-06-24_to_2024-06-30",
+    "start": "2024-06-24",
+    "end": "2024-06-30"
   },
   "last_successful_batch": {
-    "batch_id": "2024-07-08_to_2024-07-14",
-    "start": "2024-07-08",
-    "end": "2024-07-14",
-    "sessions": 5,
-    "completed_at": "2026-12-21T20:28:08Z",
+    "batch_id": "2024-07-01_to_2024-07-07",
+    "start": "2024-07-01",
+    "end": "2024-07-07",
+    "sessions": 4,
+    "completed_at": "2026-12-22T18:14:30Z",
     "model_versions": [
       "unified-v2-macd-trigger-1.4.0"
     ],
@@ -1263,6 +1263,21 @@
       ],
       "source": "nightly_resumable_week",
       "time_source": "workflow_completion"
+    },
+    {
+      "batch_id": "2024-07-01_to_2024-07-07",
+      "start": "2024-07-01",
+      "end": "2024-07-07",
+      "sessions": 4,
+      "completed_at": "2026-12-22T18:14:30Z",
+      "model_versions": [
+        "unified-v2-macd-trigger-1.4.0"
+      ],
+      "factor_registry_versions": [
+        "0.10.0"
+      ],
+      "source": "nightly_resumable_week",
+      "time_source": "workflow_completion"
     }
   ],
   "active_rules": {
@@ -1278,5 +1293,5 @@
     "weekly_artifact_saved_before_merge": true,
     "failure_does_not_advance_progress": true
   },
-  "updated_at": "2026-12-21T20:28:08Z"
+  "updated_at": "2026-12-22T18:14:30Z"
 }
