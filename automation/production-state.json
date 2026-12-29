@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-28",
   "site_url": "https://sage.freddyliang.com",
   "live_verified": true,
   "discord_result": "duplicate_skipped",
   "trigger_source": "manual",
   "website_version": "unified-v2-macd-trigger-1.4.0",
-  "deployment_commit": "31100eecd1697eae51f0604d2c4b35f1ca91677d"
+  "deployment_commit": "07785b32e3b908bee280240e9f74d741c1b2655a"
 }
