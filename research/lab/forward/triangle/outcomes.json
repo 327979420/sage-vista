@@ -1,9 +1,9 @@
 {
  "id": "triangle-forward-v1",
  "version": "3w-1.9",
- "computed_at": "2026-12-28T13:46:41+00:00",
+ "computed_at": "2026-12-29T04:41:38+00:00",
  "summary": {
-  "signals": 26,
+  "signals": 31,
   "judged": 0,
   "all": {
    "trades": 4,
@@ -30,7 +30,7 @@
   "rule19_user_do": {
    "trades": 0
   },
-  "open": 2
+  "open": 5
  },
  "outcomes": [
   {
@@ -82,7 +82,7 @@
    "R": 1.8934,
    "r19": {
     "status": "open",
-    "R": 2.6234
+    "R": 2.6893
    },
    "fill": "2026-10-26",
    "exit": "2026-11-20",
@@ -96,13 +96,13 @@
   {
    "id": "52a8813ff8",
    "status": "open",
-   "R": 0.3986,
+   "R": 0.5737,
    "r19": {
     "status": "open",
-    "R": 0.3986
+    "R": 0.5737
    },
    "fill": "2026-10-29",
-   "exit": "2026-12-24",
+   "exit": "2026-12-28",
    "random_R": 0.2765
   },
   {
@@ -122,6 +122,19 @@
    "id": "71f6c53ae9",
    "status": "skipped",
    "why": "monthly veto"
+  },
+  {
+   "id": "72df6b118a",
+   "status": "waiting",
+   "why": "no fill in 8 weeks",
+   "r19": {
+    "status": "waiting"
+   }
+  },
+  {
+   "id": "742041aef0",
+   "status": "skipped",
+   "why": "R:R under 1.5"
   },
   {
    "id": "7a9dec9824",
@@ -180,21 +193,46 @@
    "random_R": -0.8749
   },
   {
-   "id": "c43badc78d",
+   "id": "b5041725ee",
    "status": "open",
-   "R": -0.2623,
+   "R": 0.4849,
    "r19": {
     "status": "open",
-    "R": -0.2623
+    "R": 0.4849
+   },
+   "fill": "2026-12-21",
+   "exit": "2026-12-28",
+   "random_R": -1.0
+  },
+  {
+   "id": "c43badc78d",
+   "status": "open",
+   "R": 0.0477,
+   "r19": {
+    "status": "open",
+    "R": 0.0477
    },
    "fill": "2026-12-14",
-   "exit": "2026-12-24",
+   "exit": "2026-12-28",
    "random_R": -0.5398
+  },
+  {
+   "id": "d7651a6f4c",
+   "status": "waiting",
+   "why": "no fill in 8 weeks",
+   "r19": {
+    "status": "waiting"
+   }
   },
   {
    "id": "d82aa4885c",
    "status": "skipped",
    "why": "R:R under 1.5"
+  },
+  {
+   "id": "e5fae498fb",
+   "status": "skipped",
+   "why": "monthly veto"
   },
   {
    "id": "eb628bec31",
