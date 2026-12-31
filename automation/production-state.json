@@ -5,5 +5,5 @@
   "discord_result": "duplicate_skipped",
   "trigger_source": "manual",
   "website_version": "unified-v2-macd-trigger-1.4.0",
-  "deployment_commit": "60a8b74cc70318365b7ddbfb27bb8bf2cb1ac09d"
+  "deployment_commit": "b4c975a8eda97fb5f26dc68ab7efd945eba025b5"
 }
